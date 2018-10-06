@@ -14,6 +14,8 @@ Használtam többek között az alábbi csatornák videóit :
 * [LearnCode.academy](https://www.youtube.com/channel/UCVTlvUkGslCV_h-nSAId8Sw)
 * [Codemy School](https://www.youtube.com/channel/UCXNeUcG4KpZaYUgYJvgN9tg)
 
+Az utolsó feladat a git wiki használatának kipróbálása volt, hogy lássunk ilyet is. Az általam létrehozott page-k semmmi érdemleges információt nem tartalaztak, mindössze arra szolgáltak, hogy kipóbáltam ezek keretein belül, hogy milyne szerekesztési lehetőségei vannak ezekenek, például képek hozzáadása,saját kódrészlet beszúrása, kattintható link hozzáadása. 
+
 
 # Week 2 
 
