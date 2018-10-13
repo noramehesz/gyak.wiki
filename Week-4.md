@@ -28,7 +28,7 @@ Az első git push parancs után a faild lett az eredmény, 'Your build exited wi
 
 Ezek után már csak annyit csináltam, hogy a .travi.yml file-om egy sorral mág kiegészítettem, azt olvastam, hogy ez még ajánlott: 
 
-```
+```ruby
 language: java
 
 script: ant build
