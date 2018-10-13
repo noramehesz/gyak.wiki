@@ -5,6 +5,7 @@ Az első próbóbálkozásomhoz a választás a RCPTT-re eset, amire része az E
 Ezután találtam meg a [Jubula](http://www.eclipse.org/jubula/)-t. Ez egy Functional Testing tool, lehetőséget nyújt automatikus GUI tesztek készítésére, nagyon kevés vagy semmi kód megírásával. 
 Ezt is , hasonlóan az előzőhöz a MarketPlace-ből töltöttem le. 
 A használata számomra elsőre nem volt túl egyértelmű, viszonylag hamar találtam viszont egy nagyon hasznos oldalt, ami egy kis példán szépen bemutatja a használatát: https://www.softwaretestinghelp.com/jubula-functional-testing-tool/#Recommended_Reading
+
 Ennek értelmezése után láttam neki a saját tesztjeim elkészítéséhez. 
 
 A testeket készítése viszonylag egyszerű, először TestCase-t hozunk létre , ehhez hozzáadjuk drag and drop-pal a szükséges test actionokat, ehhez a test case-hez készítünk egy TestSuite-t. Ha mindent jól beállítottuk csak futtatjuk a tesztet, ő automatikusan elvégzi a teszteket, és kapunk egy teszteredményt, ami mutatja, hogy siekeres volt a teszt vagy sem.
