@@ -1,14 +1,14 @@
 ### UI Test 
 Előző hétről maradt feladatom volt UI teszt készítése, mivel ez nem a JUnit test része. 
-Az első próbóbálkozásomhoz a választás a RCPTT-re eset, amire része az Eclipse Foundation-nak. Eclipse marketplaceb-ből egyszerűen letöltöttem. Innen kezdve viszont nem jutottam vele semmire, úgyhogy pár próbálkozás után feladtam és úgy döntöttem mást keresek helyette, amivel hátha több dolgot i el fogok érni.
+Az első próbóbálkozásomhoz a választás a RCPTT-re esett, ami része az Eclipse Foundation-nak. Eclipse marketplace-ből egyszerűen letöltöttem. Innen kezdve viszont nem jutottam vele semmire, úgyhogy pár próbálkozás után feladtam és úgy döntöttem mást keresek helyette, amivel hátha többre fogok menni.
 
-Ezután találtam meg a [Jubula](http://www.eclipse.org/jubula/)-t. Ez egy Functional Testing tool, lehetőséget nyújt automatikus GUI tesztek készítésére, nagyon kevés vagy semmi kód megírásával. 
-Ezt is , hasonlóan az előzőhöz a MarketPlace-ből töltöttem le. 
+Ezután találtam meg a [Jubula](http://www.eclipse.org/jubula/)-t. Ez egy Functional Testing tool, lehetőséget nyújt automatikus GUI tesztek készítésére, nagyon kevés vagy semmi kód írásával. 
+Ezt is hasonlóan az előzőhöz a MarketPlace-ből töltöttem le. 
 A használata számomra elsőre nem volt túl egyértelmű, viszonylag hamar találtam viszont egy nagyon hasznos oldalt, ami egy kis példán szépen bemutatja a használatát: https://www.softwaretestinghelp.com/jubula-functional-testing-tool/#Recommended_Reading
 
-Ennek értelmezése után láttam neki a saját tesztjeim elkészítéséhez. 
+Ennek értelmezése után láttam neki a saját tesztjeim elkészítésének. 
 
-A testeket készítése viszonylag egyszerű, először TestCase-t hozunk létre , ehhez hozzáadjuk drag and drop-pal a szükséges test actionokat, ehhez a test case-hez készítünk egy TestSuite-t. Ha mindent jól beállítottuk csak futtatjuk a tesztet, ő automatikusan elvégzi a teszteket, és kapunk egy teszteredményt, ami mutatja, hogy siekeres volt a teszt vagy sem.
+A tesztek készítése viszonylag egyszerű, először TestCase-t hozunk létre , ehhez hozzáadjuk drag and drop-pal a szükséges test actionokat, majd ehhez a test case-hez készítünk egy TestSuite-t. Ha mindent jól beállítottuk csak futtatjuk a tesztet, ő automatikusan elvégzi az általunk megadott eseményeket, majd kapunk egy eredményt, ami azt mutatja meg, hogy siekeres volt a teszt vagy sem.
 Két teszt eredményéről csatolok képet az alábbiakban:
 
 ![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/43880184_267024347165986_1251315382837313536_n.png?_nc_cat=100&oh=ca70e1a8889cfe6bfc843b98209be713&oe=5C48B9E7)
@@ -24,7 +24,7 @@ Ez is tartalmaz parametrizálási lehetőéséget, ezt még én nem próbáltam 
 
 Az e-mailben linkelt oldal alapján kezdtem neki, mely során az első lépés a regisztrálás volt az oldalra a github-os felhasználómmal, majd a témalaboros repo-m szinkronizáltam. Már az első git push előtt hozzááadtam a projektem gyökérkönyvtárához egy .travis.yml file-t melynek egyetlen egy sora volt, a 'language: java'. 
 
-Az első git push parancs után a faild lett az eredmény, 'Your build exited with 1' error-ral. A hiba az volt, hogy nem volt build.xml file-om. Ezt az eclipse felületén egy pár kattintással létre is hoztam. Egy git push után már minden sikeres volt.
+Az első git push parancs után a failed lett az eredmény, 'Your build exited with 1' error-ral. A hiba az volt, hogy nem volt build.xml file-om. Ezt az eclipse felületén egy pár kattintással létre is hoztam. Egy git push után már minden sikeres volt.
 ![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/43878497_482230215607003_3096298192052944896_n.png?_nc_cat=110&oh=90ea36687b6511f286af136d446bbe9d&oe=5C547B0C)
 
 Ezek után már csak annyit csináltam, hogy a .travi.yml file-om egy sorral mág kiegészítettem, azt olvastam, hogy ez még ajánlott: 
@@ -35,10 +35,14 @@ language: java
 script: ant build
 ```
 
+Az ezek utáni buildek is mind sikeresek voltak.
+
 ### Jenkins 
 
 A Jenkinst először is letöltöttem, regisztráltam.
-Ezután a Dockert töltöttem le és telepítettem. Majd docker-ből terveztem futtatni a Jenkinst. 
+Ezután a Dockert töltöttem le és telepítettem, itt is szükség volt regisztrációra. A docker beállításához egy hello world-öt kellet megadni , ezután volt teljes mértékben használható.
+
+Majd docker-ből terveztem futtatni a Jenkinst. 
 Az alábbi parancsra mindig error-t kaptam:
 ```
 docker run -d -p 8080:8080 jenkins/jenkins:lts
@@ -47,8 +51,12 @@ docker run -d -p 8080:8080 jenkins/jenkins:lts
 
 Az volt a probléma talán, ebben azért nem vagyok teljesen biztos, hogy a port, amit én használni akarok, foglalt. Ez lehet azért volt, mert mikor én telepítettem a jenkins-t, már a dockeres futtatás előtt futtattam, azzal a password-el, amit ő a saját mappájába írt, és talán az a verzó használta azt a portot, vagy más. Ha már , akkor sem tudtam sehogy szabaddá tenni, nem tudtam ugyanis mi használja, így én nem a 8080-as portot, hanem a 800-asat használtam, ezzel pedig semmi gond nem volt.
 
-Ez után hoztam létre a Jenkinsen belül a projektem Freestyle Project-ként.
-Beállítottam a git-es repo-m a project url-em megadásával, verziókezelőnek is a git-et válaszottam. Az én projektem mivel Gradle-t használ a Jenkinsen belül a Global Tool Configuraton-ban a Gradle részél hozzáadtam egy gradle builder-t, ezek után a projektem beállításánál kiválasztottam a Invoke Gradle Script-t, majd ezen belül az előbb létrehozott builder-t adjuk meg. Post Build Actionnál egyelőre még nm állítottam be semmit.
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/43788464_1915521992082721_6416243633380392960_n.png?_nc_cat=111&oh=5c4dd82ea82fdfdc46505fcf8e7ebfd8&oe=5C4A9789)
+
+Ez után hoztam létre a Jenkinsen belül a projektem Freestyle Project-ként. Itt az első feladat docker log-jában megtalálható auth secret megadása.
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/44040621_279744815998596_6856633426540232704_n.png?_nc_cat=100&oh=e5542b0a0de0e3516bcb15d5fff16b17&oe=5C154459)
+
+Beállítottam a git-es repo-m a project url-em megadásával, verziókezelőnek is a git-et válaszottam. Az én projektem mivel Gradle-t használ a Jenkinsen belül a Global Tool Configuraton-ban a Gradle részél hozzáadtam egy gradle builder-t, ezek után a projektem beállításánál kiválasztottam a Invoke Gradle Script-t, majd ezen belül az előbb létrehozott builder-t adtam meg. Post Build Actionnál egyelőre még nm állítottam be semmit.
 
 
 Ahhoz, hogy minden git push után automatizáltan induljon el a CI folyamat még pár teendő hátra volt. 
