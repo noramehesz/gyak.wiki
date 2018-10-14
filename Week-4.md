@@ -34,3 +34,28 @@ language: java
 
 script: ant build
 ```
+
+### Jenkins 
+
+A Jenkinst először is letöltöttem, regisztráltam.
+Ezután a Dockert töltöttem le és telepítettem. Majd docker-ből terveztem futtatni a Jenkinst. 
+Az alábbi parancsra mindig error-t kaptam:
+```
+docker run -d -p 8080:8080 jenkins/jenkins:lts
+```
+![](https://scontent-frt3-1.xx.fbcdn.net/v/t1.15752-9/43952618_682855155420900_8106596861046947840_n.png?_nc_cat=107&oh=b8b322872a317f14e0ca20c78a28b77e&oe=5C4D8CF1)
+
+Az volt a probléma talán, ebben azért nem vagyok teljesen biztos, hogy a port, amit én használni akarok, foglalt. Ez lehet azért volt, mert mikor én telepítettem a jenkins-t, már a dockeres futtatás előtt futtattam, azzal a password-el, amit ő a saját mappájába írt, és talán az a verzó használta azt a portot, vagy más. Ha már , akkor sem tudtam sehogy szabaddá tenni, nem tudtam ugyanis mi használja, így én nem a 8080-as portot, hanem a 800-asat használtam, ezzel pedig semmi gond nem volt.
+
+Ez után hoztam létre a Jenkinsen belül a projektem Freestyle Project-ként.
+Beállítottam a git-es repo-m a project url-em megadásával, verziókezelőnek is a git-et válaszottam. Az én projektem mivel Gradle-t használ a Jenkinsen belül a Global Tool Configuraton-ban a Gradle részél hozzáadtam egy gradle builder-t, ezek után a projektem beállításánál kiválasztottam a Invoke Gradle Script-t, majd ezen belül az előbb létrehozott builder-t adjuk meg. Post Build Actionnál egyelőre még nm állítottam be semmit.
+
+
+Ahhoz, hogy minden git push után automatizáltan induljon el a CI folyamat még pár teendő hátra volt. 
+Először is egy Git Webhookot kellett beállítani. Először payload URL-ként a localhost-ot használtam, ami nem működött:
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/44045283_501592866976900_2820659831084417024_n.png?_nc_cat=110&oh=a74a7a898e70fc8aeba056630417507b&oe=5C3FCEA8)
+
+A megoldás az volt, hogy a router-emben be kellett állítani a port forwardingot, Jenkins-en belül a Build trigger-nél pedig a GitHub hook trigger for GITScm polling-t kellett kiválasztanom.
+
+Az első három git push után rendre faild lett a build, ezek azért voltak, mert a gradle beállításai nem voltak tökéletesek. Ennek javítása után, már sikerrel futott a build:
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/44115873_2176843722589573_2605419640989417472_n.png?_nc_cat=111&oh=87d8622cadd3649b6ddfa69d61063475&oe=5C551C25) 
