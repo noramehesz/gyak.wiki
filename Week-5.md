@@ -40,3 +40,15 @@ Erre a parancsra legjobb esetben semmi nem történt, de legalább nem volt erro
 Az IMAGE ID is egyezik, viszont "docker container ps"-re semmit nem kapok:
 
 ![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/44920400_438657089991860_584937913939132416_n.png?_nc_cat=108&_nc_ht=scontent-vie1-1.xx&oh=a9d64d2ab481b6fdf7ca462cf17fd085&oe=5C7E003D)
+
+
+Egy jar file kézítése után, aminek mappájába betettem a dockerfile-t, ezek után buildeltem és runoltam:
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/44987664_281866005785963_8091104003477209088_n.png?_nc_cat=109&_nc_ht=scontent-vie1-1.xx&oh=288405f132db6f68d088e6393ae8db4f&oe=5C44BC1D)
+
+Ekkor a Dockerfile-om tartalma : 
+```ruby
+FROM java:8
+WORKDIR /
+ADD example-gradle.jar example-gradle.jar
+CMD java -jar example-gradle.jar
+```
