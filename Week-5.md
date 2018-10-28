@@ -37,4 +37,6 @@ Erre a parancsra legjobb esetben semmi nem történt, de legalább nem volt erro
 
 ![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/45045135_274026463318612_3466583725121208320_n.png?_nc_cat=102&_nc_ht=scontent-vie1-1.xx&oh=3a19a2fa3ccaf1f89dbf5273bb96cc6a&oe=5C81A5E2)
 
-Az IMAGE ID is egyezik, viszont "docker 
+Az IMAGE ID is egyezik, viszont "docker container ps"-re semmit nem kapok:
+
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/44920400_438657089991860_584937913939132416_n.png?_nc_cat=108&_nc_ht=scontent-vie1-1.xx&oh=a9d64d2ab481b6fdf7ca462cf17fd085&oe=5C7E003D)
