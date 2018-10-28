@@ -1,7 +1,6 @@
 # Docker
 
- ## Docker telepítése 
-A múlt heti feladat részeként már elvégeztem a docker telepítését.
+
 
 ## Docker image
 A docker image készítéséhez készítettem egy másik repo-t TemalabDocker néven, mivel a projekt amivel eddig dolgoztam rendelkezet GUI-val, ide egy e nélküli projekt került fel, ami jelenleg még csak egy Hello World. 
