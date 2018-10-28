@@ -51,3 +51,12 @@ WORKDIR /
 ADD example-gradle.jar example-gradle.jar
 CMD java -jar example-gradle.jar
 ```
+
+
+Felhasználtam: 
+
+[dockerfile help for java](https://hub.docker.com/_/java/)
+
+https://codefresh.io/docker-tutorial/java_docker_pipeline/
+
+https://examples.javacodegeeks.com/devops/docker/docker-hello-world-example/
