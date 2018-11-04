@@ -101,3 +101,10 @@ De a run egyikkel sem jó.
 ```docker run -p 8080:8080 springdemo``` Itt meg foglalt a port.
 
 Innen nem jutottam tovább, az első error az amire megoldást kerestem, de eddig nem találtam. Azt a portot meg semmi nem használja.
+
+
+***
+
+További linkek:
+https://www.infoq.com/articles/microframeworks1-spring-boot
+https://spring.io/guides/gs/spring-boot-docker/
