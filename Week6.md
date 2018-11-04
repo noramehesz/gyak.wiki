@@ -1,0 +1,78 @@
+## AWS
+A feladat végrehajtásának első lépésében regisztráltam AWS-re. 
+
+***
+
+
+A eheti feladat elvégzéséhez szükség volt egy olyan alkalmazásra, ami porton hallgatózik, ehhez az egyik lehetőség egy Spring Boot app. 
+Ehhez először leszedtem egy [STS IDE](https://spring.io/tools)-t, majd [innen](https://start.spring.io/) pedig generáltattam egy projektet az alábbi beállításokkal : 
+* maven project
+* java
+* 2.1.0
+* search for dependencies: web, devtools
+
+A többi beállítást változatlanul hagytam. A letöltött projektet beimportáltam az STS-be. A java osztályt kiegészítettem, hogy a localhost-on egy Hello-t írjon ki nekem, ha eindítom.
+
+```ruby
+package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@SpringBootApplication
+public class DemoApplication {
+	
+	@RequestMapping("/")
+	  public String home() {
+	    return "Hello";
+	  }
+
+	public static void main(String[] args) {
+		SpringApplication.run(DemoApplication.class, args);
+	}
+}
+```
+
+Az elején volt egy olyan problémám, hogy a 8080-as portot használta valami. Ezt szabaddá akartam tenni, amit úgy oldattam meg, hogy az alábbi paranccal megkerestem , hogy ki használja: 
+
+```netstat -ano | findstr 8080```
+
+A legjobboldali oszlop volt a PID-je annak, ami hasznája, a task manager-ben kikerestem ezt és leállítottam. Ezután ezzel már nem volt probléma , a localhost-on szépen kiírta a várt Hello-t.
+
+_Volt erre megoldásként még egy olyan javaslat stackoverflow-n, hogy a skype is várhat ezen a proton bármit, és ezt annak a beállításain belül ki lehetett kapcsolani, amit megtettem, de ez nem segített._
+
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/45332754_765842097099854_2538815354042318848_n.png?_nc_cat=104&_nc_ht=scontent-vie1-1.xx&oh=757362de3687a54eb9dd65cbb9434cb4&oe=5C8ACD7F)
+
+Ezek után a Jenkinst dockeren keresztül futtattam, annak a 8. build-je sikeres is lett 
+
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/45428171_334427377347844_6472351325198745600_n.png?_nc_cat=105&_nc_ht=scontent-vie1-1.xx&oh=5ad498ca5af697cdef0ca48b82f1f50b&oe=5C433C5C)
+
+Itt csak a maven miatt voltak problémák, de azokat könnyen ki lehetett küszöbölni.
+
+***
+
+Ezek után szerettem volna a projektemből egy docker image-t készíteni és azt futtatni. Többféle Dockerfile-t is írtam, a build mindig sikeres volt.
+
+Dockerfile1.0:
+```
+FROM openjdk:8-jdk-alpine
+VOLUME /tmp
+ARG JAR_FILE
+COPY ${JAR_FILE} app.jar
+ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/app.jar"]
+ ```
+
+Dockefile2.0:
+```
+FROM openjdk:8-jdk-alpine
+VOLUME /tmp
+ARG JAR_FILE
+ADD  spring.jar target/app.jar
+COPY ${JAR_FILE} app.jar
+ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","target/app.jar"]
+```
+
+Dockerfile3.0:
