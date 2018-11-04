@@ -76,3 +76,28 @@ ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","target/app.
 ```
 
 Dockerfile3.0:
+```
+FROM openjdk:8-jdk-alpine
+VOLUME /tmp
+ARG JAR_FILE
+ADD  spring.jar target/app.jar
+COPY ${JAR_FILE} app.jar
+EXPOSE 8080
+ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","app.jar"]
+```
+
+Dockerfile4.0:
+```
+FROM openjdk:8-jdk-alpine
+EXPOSE 8080
+ADD spring.jar spring.jar
+ENTRYPOINT ["java", "-jar", "spring.jar"]
+```
+
+De a run egyikkel sem jó.
+
+```docker run springdemo```  Error: Invalid or corrupt jarfile target/app.jar
+
+```docker run -p 8080:8080 springdemo``` Itt meg foglalt a port.
+
+Innen nem jutottam tovább, az első error az amire megoldást kerestem, de eddig nem találtam.
