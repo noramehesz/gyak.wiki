@@ -102,6 +102,51 @@ De a run egyikkel sem jó.
 
 Innen nem jutottam tovább, az első error az amire megoldást kerestem, de eddig nem találtam. Azt a portot meg semmi nem használja.
 
+***
+
+Végső megoldásként, amivel siekrrel jártam átírtam a dockerfile-t , és a tomcat-t a default 8080-as portról átírtam a 9000es portra.
+DOCKERFILE:
+
+```ruby
+FROM java:8
+WORKDIR / 
+ADD target/demo-0.0.1-SNAPSHOT.jar demo.jar
+EXPOSE 9000
+ENTRYPOINT ["java","-jar","demo.jar"]
+```
+A port átírása csak egy sort vett igénybe az application.properties-ben:
+```ruby
+ server.port=9000
+```
+
+Így már sikerült docker build-re elkészítei az imaget, a maven-es build és sikeres volt. Docker run paranccsal pedig a localhost:9000-en meg is tekinthettem a várt 'Hello'-t.
+Ezutá kellett dockerhub-ra felpush-olni, amihez az alábbi 2 parancsot használtam:
+
+```ruby
+tag my_image $DOCKER_ID_USER/my_image
+
+push $DOCKER_ID_USER/my_image
+```
+Így a DockerHub felhasználómnál webes felületről sem volt szükség arra, hogy külön létrehozzak egy repo-t , mert ez megtette helyettem.
+
+Ezek után kellett az AWS-en egy  Elasti Beanstalk app-ot létrehozni. Az alábbi [videót](https://www.youtube.com/watch?v=lBu7Ov3Rt-M&feature=youtu.be) használtam fel hozzá.
+Ez alapján elkészítettem a megfelelő json file-t , melynek tartalma az alábbi: 
+
+```ruby
+{
+  "AWSEBDockerrunVersion": "1",
+  "Image": {
+          "Name": "noramehesz/stsmavendemo"
+  },
+  "Ports": [
+          {"ContanierPort": "9000"}
+  ]
+}
+```
+Viszont ennél tovább nem jutottam. A file felltöltésekor hibát kaptam, konkrétan ezt:
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/46094606_1947717085528234_4491135550673125376_n.png?_nc_cat=109&_nc_ht=scontent-vie1-1.xx&oh=5d60dbc1a0d1e8128bf1b46614f2a877&oe=5C79A2A2)
+
+Fogalmam sincs mi lehett a probléma, először annyit csináltam, hogy minden előről kezdtem, minden kiszedtem a image-k közül és az összes konténert leállítottam, újra build-elem, újra feltettem dockerhub-ra, onnan újra EB-re, de mindig, minden alkalommal ugyenzt kaptam. 
 
 ***
 
@@ -110,3 +155,5 @@ További linkek:
 https://www.infoq.com/articles/microframeworks1-spring-boot
 
 https://spring.io/guides/gs/spring-boot-docker/
+
+https://docs.docker.com/docker-cloud/builds/push-images/
