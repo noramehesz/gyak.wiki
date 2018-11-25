@@ -1,0 +1,2 @@
+Feladatként azt kaptam, hogy az egyik alkalommal bemutatott példaalkalmazáshoz rakjak össze Travis vagy Jenkins segtségével egy automatizált bulild folyamatot( a Jenkinst választottam) , majd hogy commit után buildelődjön a projekt végül pedig , hogy a buildet futtatni lehessen külön branch-ekre és pull requestekre. 
+Röviden összefoglalva ott tartok, hogy git push parancsra buildelődik, már csak a a feladat második részét kéne megvalósítani. 
