@@ -1,2 +1,4 @@
 Feladatként azt kaptam, hogy az egyik alkalommal bemutatott példaalkalmazáshoz rakjak össze Travis vagy Jenkins segtségével egy automatizált bulild folyamatot( a Jenkinst választottam) , majd hogy commit után buildelődjön a projekt végül pedig , hogy a buildet futtatni lehessen külön branch-ekre és pull requestekre. 
 Röviden összefoglalva ott tartok, hogy git push parancsra buildelődik, már csak a a feladat második részét kéne megvalósítani. 
+Ehhez annyit csináltam, hogy a git-es repobana webhook beállításakor kiválasztottam, hogy mi triggerelje, az alábbiak: 
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/46821415_2216653011881487_8243457316783915008_n.png?_nc_cat=109&_nc_ht=scontent-vie1-1.xx&oh=1e036154d77f97caddcaa08d09233de2&oe=5C69A678)
