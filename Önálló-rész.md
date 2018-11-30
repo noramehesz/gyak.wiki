@@ -39,3 +39,7 @@ Itt került bállításra, a build környezet, mely egy gradle builder, ezt kül
 
 Ahhoz, hogy a build git push-ra triggerelődjön webhook-ot kell hasznáni. Ezt a Git felületén kell beállítani:
 ![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/47213082_334545643794597_3369094972593668096_n.png?_nc_cat=107&_nc_ht=scontent-vie1-1.xx&oh=74eeb4c2faf93d86900ae153774c5e67&oe=5C64C5D5)
+
+Ezáltal a Job beállításain belül a "GitHub hook trigger for GITScm polling" lehetőség kiválasztásával a build a webhook-ban beállított eseményekre tirgger-elődik.
+
+Az igazi kihívást a feldat során az jelentette, hogy a Pull Requestre és külön branch-ekre is megvalósítható legyen a trigger. 
