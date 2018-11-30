@@ -2,3 +2,40 @@ Feladatként azt kaptam, hogy az egyik alkalommal bemutatott példaalkalmazásho
 Röviden összefoglalva ott tartok, hogy git push parancsra buildelődik, már csak a a feladat második részét kéne megvalósítani. 
 Ehhez annyit csináltam, hogy a git-es repobana webhook beállításakor kiválasztottam, hogy mi triggerelje, az alábbiak: 
 ![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/46821415_2216653011881487_8243457316783915008_n.png?_nc_cat=109&_nc_ht=scontent-vie1-1.xx&oh=1e036154d77f97caddcaa08d09233de2&oe=5C69A678)
+
+
+***
+## Dokumentáció
+A feladatom az egyik kozuktáció alkalmával bemutatott példaprogramhoz való automatikus build folyamat elkészítése, továbbá, hogy a build triggerelődjön git commit-ra/push-ra és , hogy futtatni lehessen külön branch-ekre , és pull requestek-re. 
+A folytonos integráció (continuous integration, CI) azzal segíti a fejlesztők közötti interakciót, hogy központilag és rendszeresen végzi el az integrációt. Így az esetleges hibák hamar kiderülnek, illetve nem az összes fejlesztő feladata ennek javítása. 
+
+Elsőként egy saját git-es [repository](https://github.com/noramehesz/vertxdemo)-ba töltöttem fel a programot.  
+
+Ezek után a félév során már tanultak alapján kezdem hozzá a CI folyamat összeállításához, Jenkins-t használva.
+Dockerből futtatam a jenkins-t az alábbi paranccsal:
+
+`docker run -d -v jenkins_home:/var/jenkins_home -p 802:8080 jenkins/jenkins:lts`
+
+A localhost:802-n boöngészőből értem el a Jenkins felületét, installáltam az auth secret megadásával, mely a létrejött container logs-jában található.
+
+A Jenkins megfelelő beállításaival a build sikeresen lefutott. Ezek részleteseben:
+Job létrehozásánal a Freestyle projektet választottam ki. 
+
+A Job általános beállításánál:
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/47310114_790297984647031_5101331342646312960_n.png?_nc_cat=111&_nc_ht=scontent-vie1-1.xx&oh=b03f8078509a94932b2e5d44d9b84f83&oe=5CA2CDCA)
+
+Verziókezelés:
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/47239591_294207201205480_9061239735850106880_n.png?_nc_cat=110&_nc_ht=scontent-vie1-1.xx&oh=f4bf91b062c7fd9d01ce9ee811be3eed&oe=5C6E6FC9)
+
+Build Triggerek:
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/47319651_1453654364769993_100773006644609024_n.png?_nc_cat=109&_nc_ht=scontent-vie1-1.xx&oh=7978714747fd9b742c4b15c1d549b18a&oe=5CA81477)
+
+Itt már látható a GitHub Pull Request Builder lehetőség, ez alapból nem található itt, a későbbiekben lesz szó erről.
+
+Build és Post-build Action:
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/47375805_500827227068209_4000329962514022400_n.png?_nc_cat=100&_nc_ht=scontent-vie1-1.xx&oh=f6ceef6f6f0b72ed6ae86ad4b70cac68&oe=5C670E46)
+
+Itt került bállításra, a build környezet, mely egy gradle builder, ezt külön a Jenkis Kezelésén belül a Global Tool Configuration-nál kell beállítani. Post-build Actionnál pedig már itt beállításra került, hogy a git-es felületen is megjelenjenek a build eredményei.
+
+Ahhoz, hogy a build git push-ra triggerelődjön webhook-ot kell hasznáni. Ezt a Git felületén kell beállítani:
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/47213082_334545643794597_3369094972593668096_n.png?_nc_cat=107&_nc_ht=scontent-vie1-1.xx&oh=74eeb4c2faf93d86900ae153774c5e67&oe=5C64C5D5)
