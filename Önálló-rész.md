@@ -43,3 +43,15 @@ Ahhoz, hogy a build git push-ra triggerelődjön webhook-ot kell hasznáni. Ezt 
 Ezáltal a Job beállításain belül a "GitHub hook trigger for GITScm polling" lehetőség kiválasztásával a build a webhook-ban beállított eseményekre tirgger-elődik.
 
 Az igazi kihívást a feldat során az jelentette, hogy a Pull Requestre és külön branch-ekre is megvalósítható legyen a trigger. 
+Először próbálkoztam azza, hogy a git-es webhook-nál kiválasztam a pull request eventet, de ez nem volt működő megoldás. 
+Külön branch-nél pedig a Jenkis-en belül a job beállításánál lehet választani brach-t , de ez sem a legszebb megoldás erre, mert ha egy branh-ből push-olunk, az amiatt úgyis triggerelődni fog.
+
+Első próbálkozásként a jenkins [GitHub Pull Request Plugin](https://wiki.jenkins.io/display/JENKINS/GitHub+pull+request+builder+plugin) plugin használatával próbálkoztam. Ez egy elég elvault plugin, de írták, hogy ettől függetlenül aki szeretni az használhatja, mert semmi hátránya nem származik belőle, nekem viszont ezt nem sikerült működésre bírnom. A hivatalos dokumentációjában leírtak alapján állítottam be a dolgokat, ezek:
+A plugin installálása után a build trigger-eknél megjelenik  kiválasztható lehetőségként: 
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/47208200_384969875579339_5375967189528477696_n.png?_nc_cat=107&_nc_ht=scontent-vie1-1.xx&oh=5bab87d5e5d243a36897f4a3d6a915fc&oe=5CB1573F)
+
+Credentials-nél is szükség van egy github-on generáltatott access token secret text-ként való felvételére, amellyel a github api és a jenkins között jön létre kapcsolat. 
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/47011714_2190756724577361_5372577073057497088_n.png?_nc_cat=110&_nc_ht=scontent-vie1-1.xx&oh=6993bbe75fe6b238ac20f6305484d601&oe=5C6E5275)
+
+Ezen nem jutottam túl. Rengetek ezzel foglalkozó kérdésre adott választ böngésztem át, de mivel azok elég égiek voltak, így sok minden változott azóta mind Jenkins-es és GitHub-on belül is. Az alábbi képen a kapcsolat létrejött, viszont enne ellenére is  csak Anonymus connection-t lehetett kiválasztani a trigger-ek beállításánál.
+![](https://scontent-vie1-1.xx.fbcdn.net/v/t1.15752-9/46902117_270811593628172_5255843654408339456_n.png?_nc_cat=103&_nc_ht=scontent-vie1-1.xx&oh=e5cd3f020c990e55c799a83b389d3ade&oe=5CABB309)
